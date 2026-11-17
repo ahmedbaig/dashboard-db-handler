@@ -10,6 +10,107 @@ import (
 
 const Database = "dashboard"
 
+const MessengerMessageTable = "messenger_messages"
+
+type MessengerMessage struct {
+	ID             int64      `json:"id"`
+	Channel        string     `json:"channel"`
+	UserID         *int64     `json:"user_id,omitempty"`
+	SubscriptionID *int64     `json:"subscription_id,omitempty"`
+	Recipient      string     `json:"recipient"`
+	Subject        string     `json:"subject"`
+	Body           string     `json:"body"`
+	HTML           string     `json:"html"`
+	URL            string     `json:"url"`
+	Tag            string     `json:"tag"`
+	Status         string     `json:"status"`
+	Attempts       int32      `json:"attempts"`
+	LastError      string     `json:"last_error"`
+	NextAttemptAt  time.Time  `json:"next_attempt_at"`
+	CreatedAt      time.Time  `json:"created_at"`
+	UpdatedAt      time.Time  `json:"updated_at"`
+	SentAt         *time.Time `json:"sent_at,omitempty"`
+}
+
+var MessengerMessageFields = struct {
+	ID             string
+	Channel        string
+	UserID         string
+	SubscriptionID string
+	Recipient      string
+	Subject        string
+	Body           string
+	HTML           string
+	URL            string
+	Tag            string
+	Status         string
+	Attempts       string
+	LastError      string
+	NextAttemptAt  string
+	CreatedAt      string
+	UpdatedAt      string
+	SentAt         string
+}{
+	ID:             "id",
+	Channel:        "channel",
+	UserID:         "user_id",
+	SubscriptionID: "subscription_id",
+	Recipient:      "recipient",
+	Subject:        "subject",
+	Body:           "body",
+	HTML:           "html",
+	URL:            "url",
+	Tag:            "tag",
+	Status:         "status",
+	Attempts:       "attempts",
+	LastError:      "last_error",
+	NextAttemptAt:  "next_attempt_at",
+	CreatedAt:      "created_at",
+	UpdatedAt:      "updated_at",
+	SentAt:         "sent_at",
+}
+
+func MessengerMessageService(c *db.Client) *db.Service[MessengerMessage] {
+	return db.NewService[MessengerMessage](c, Database, MessengerMessageTable)
+}
+
+const MessengerPushSubscriptionTable = "messenger_push_subscriptions"
+
+type MessengerPushSubscription struct {
+	ID         int64      `json:"id"`
+	UserID     int64      `json:"user_id"`
+	Endpoint   string     `json:"endpoint"`
+	P256dh     string     `json:"p256dh"`
+	Auth       string     `json:"auth"`
+	UserAgent  string     `json:"user_agent"`
+	CreatedAt  time.Time  `json:"created_at"`
+	LastUsedAt *time.Time `json:"last_used_at,omitempty"`
+}
+
+var MessengerPushSubscriptionFields = struct {
+	ID         string
+	UserID     string
+	Endpoint   string
+	P256dh     string
+	Auth       string
+	UserAgent  string
+	CreatedAt  string
+	LastUsedAt string
+}{
+	ID:         "id",
+	UserID:     "user_id",
+	Endpoint:   "endpoint",
+	P256dh:     "p256dh",
+	Auth:       "auth",
+	UserAgent:  "user_agent",
+	CreatedAt:  "created_at",
+	LastUsedAt: "last_used_at",
+}
+
+func MessengerPushSubscriptionService(c *db.Client) *db.Service[MessengerPushSubscription] {
+	return db.NewService[MessengerPushSubscription](c, Database, MessengerPushSubscriptionTable)
+}
+
 const PasswordCredentialTable = "password_credentials"
 
 type PasswordCredential struct {
