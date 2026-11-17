@@ -109,6 +109,411 @@ func AuthWebauthnHandleService(c *db.Client) *db.Service[AuthWebauthnHandle] {
 	return db.NewService[AuthWebauthnHandle](c, Database, AuthWebauthnHandleTable)
 }
 
+const CoreCalendarEventTable = "core_calendar_events"
+
+type CoreCalendarEvent struct {
+	ID          int64     `json:"id"`
+	SourceID    string    `json:"source_id"`
+	UID         string    `json:"uid"`
+	StartsAt    time.Time `json:"starts_at"`
+	EndsAt      time.Time `json:"ends_at"`
+	AllDay      bool      `json:"all_day"`
+	Title       string    `json:"title"`
+	Location    string    `json:"location"`
+	Description string    `json:"description"`
+	Status      string    `json:"status"`
+	URL         string    `json:"url"`
+	SyncedAt    time.Time `json:"synced_at"`
+}
+
+var CoreCalendarEventFields = struct {
+	ID          string
+	SourceID    string
+	UID         string
+	StartsAt    string
+	EndsAt      string
+	AllDay      string
+	Title       string
+	Location    string
+	Description string
+	Status      string
+	URL         string
+	SyncedAt    string
+}{
+	ID:          "id",
+	SourceID:    "source_id",
+	UID:         "uid",
+	StartsAt:    "starts_at",
+	EndsAt:      "ends_at",
+	AllDay:      "all_day",
+	Title:       "title",
+	Location:    "location",
+	Description: "description",
+	Status:      "status",
+	URL:         "url",
+	SyncedAt:    "synced_at",
+}
+
+func CoreCalendarEventService(c *db.Client) *db.Service[CoreCalendarEvent] {
+	return db.NewService[CoreCalendarEvent](c, Database, CoreCalendarEventTable)
+}
+
+const CoreCalendarSourceTable = "core_calendar_sources"
+
+type CoreCalendarSource struct {
+	ID         string     `json:"id"`
+	Name       string     `json:"name"`
+	Kind       string     `json:"kind"`
+	Owner      string     `json:"owner"`
+	Color      string     `json:"color"`
+	Etag       string     `json:"etag"`
+	LastSyncAt *time.Time `json:"last_sync_at,omitempty"`
+	LastError  string     `json:"last_error"`
+	EventCount int32      `json:"event_count"`
+	UpdatedAt  time.Time  `json:"updated_at"`
+}
+
+var CoreCalendarSourceFields = struct {
+	ID         string
+	Name       string
+	Kind       string
+	Owner      string
+	Color      string
+	Etag       string
+	LastSyncAt string
+	LastError  string
+	EventCount string
+	UpdatedAt  string
+}{
+	ID:         "id",
+	Name:       "name",
+	Kind:       "kind",
+	Owner:      "owner",
+	Color:      "color",
+	Etag:       "etag",
+	LastSyncAt: "last_sync_at",
+	LastError:  "last_error",
+	EventCount: "event_count",
+	UpdatedAt:  "updated_at",
+}
+
+func CoreCalendarSourceService(c *db.Client) *db.Service[CoreCalendarSource] {
+	return db.NewService[CoreCalendarSource](c, Database, CoreCalendarSourceTable)
+}
+
+const CoreFinanceCategoryTable = "core_finance_categories"
+
+type CoreFinanceCategory struct {
+	ID          int64     `json:"id"`
+	UserID      int64     `json:"user_id"`
+	Name        string    `json:"name"`
+	Color       string    `json:"color"`
+	BudgetCents int64     `json:"budget_cents"`
+	CreatedAt   time.Time `json:"created_at"`
+}
+
+var CoreFinanceCategoryFields = struct {
+	ID          string
+	UserID      string
+	Name        string
+	Color       string
+	BudgetCents string
+	CreatedAt   string
+}{
+	ID:          "id",
+	UserID:      "user_id",
+	Name:        "name",
+	Color:       "color",
+	BudgetCents: "budget_cents",
+	CreatedAt:   "created_at",
+}
+
+func CoreFinanceCategoryService(c *db.Client) *db.Service[CoreFinanceCategory] {
+	return db.NewService[CoreFinanceCategory](c, Database, CoreFinanceCategoryTable)
+}
+
+const CoreFinanceRuleTable = "core_finance_rules"
+
+type CoreFinanceRule struct {
+	ID        int64     `json:"id"`
+	UserID    int64     `json:"user_id"`
+	Pattern   string    `json:"pattern"`
+	Category  string    `json:"category"`
+	Priority  int32     `json:"priority"`
+	CreatedAt time.Time `json:"created_at"`
+}
+
+var CoreFinanceRuleFields = struct {
+	ID        string
+	UserID    string
+	Pattern   string
+	Category  string
+	Priority  string
+	CreatedAt string
+}{
+	ID:        "id",
+	UserID:    "user_id",
+	Pattern:   "pattern",
+	Category:  "category",
+	Priority:  "priority",
+	CreatedAt: "created_at",
+}
+
+func CoreFinanceRuleService(c *db.Client) *db.Service[CoreFinanceRule] {
+	return db.NewService[CoreFinanceRule](c, Database, CoreFinanceRuleTable)
+}
+
+const CoreFinanceStatementTable = "core_finance_statements"
+
+type CoreFinanceStatement struct {
+	ID          int64      `json:"id"`
+	UserID      int64      `json:"user_id"`
+	Account     string     `json:"account"`
+	Format      string     `json:"format"`
+	Filename    string     `json:"filename"`
+	PeriodStart *time.Time `json:"period_start,omitempty"`
+	PeriodEnd   *time.Time `json:"period_end,omitempty"`
+	TxnCount    int32      `json:"txn_count"`
+	DupCount    int32      `json:"dup_count"`
+	UploadedAt  time.Time  `json:"uploaded_at"`
+}
+
+var CoreFinanceStatementFields = struct {
+	ID          string
+	UserID      string
+	Account     string
+	Format      string
+	Filename    string
+	PeriodStart string
+	PeriodEnd   string
+	TxnCount    string
+	DupCount    string
+	UploadedAt  string
+}{
+	ID:          "id",
+	UserID:      "user_id",
+	Account:     "account",
+	Format:      "format",
+	Filename:    "filename",
+	PeriodStart: "period_start",
+	PeriodEnd:   "period_end",
+	TxnCount:    "txn_count",
+	DupCount:    "dup_count",
+	UploadedAt:  "uploaded_at",
+}
+
+func CoreFinanceStatementService(c *db.Client) *db.Service[CoreFinanceStatement] {
+	return db.NewService[CoreFinanceStatement](c, Database, CoreFinanceStatementTable)
+}
+
+const CoreFinanceTransactionTable = "core_finance_transactions"
+
+type CoreFinanceTransaction struct {
+	ID           int64     `json:"id"`
+	UserID       int64     `json:"user_id"`
+	StatementID  *int64    `json:"statement_id,omitempty"`
+	Account      string    `json:"account"`
+	PostedOn     time.Time `json:"posted_on"`
+	Description  string    `json:"description"`
+	Merchant     string    `json:"merchant"`
+	AmountCents  int64     `json:"amount_cents"`
+	Currency     string    `json:"currency"`
+	BalanceCents *int64    `json:"balance_cents,omitempty"`
+	Category     string    `json:"category"`
+	Flags        string    `json:"flags"`
+	Hash         string    `json:"hash"`
+	CreatedAt    time.Time `json:"created_at"`
+}
+
+var CoreFinanceTransactionFields = struct {
+	ID           string
+	UserID       string
+	StatementID  string
+	Account      string
+	PostedOn     string
+	Description  string
+	Merchant     string
+	AmountCents  string
+	Currency     string
+	BalanceCents string
+	Category     string
+	Flags        string
+	Hash         string
+	CreatedAt    string
+}{
+	ID:           "id",
+	UserID:       "user_id",
+	StatementID:  "statement_id",
+	Account:      "account",
+	PostedOn:     "posted_on",
+	Description:  "description",
+	Merchant:     "merchant",
+	AmountCents:  "amount_cents",
+	Currency:     "currency",
+	BalanceCents: "balance_cents",
+	Category:     "category",
+	Flags:        "flags",
+	Hash:         "hash",
+	CreatedAt:    "created_at",
+}
+
+func CoreFinanceTransactionService(c *db.Client) *db.Service[CoreFinanceTransaction] {
+	return db.NewService[CoreFinanceTransaction](c, Database, CoreFinanceTransactionTable)
+}
+
+const CoreHomeAlertTable = "core_home_alerts"
+
+type CoreHomeAlert struct {
+	ID             int64      `json:"id"`
+	UserID         *int64     `json:"user_id,omitempty"`
+	Domain         string     `json:"domain"`
+	Source         string     `json:"source"`
+	Severity       string     `json:"severity"`
+	Title          string     `json:"title"`
+	Body           string     `json:"body"`
+	Link           string     `json:"link"`
+	DedupeKey      string     `json:"dedupe_key"`
+	CreatedAt      time.Time  `json:"created_at"`
+	AcknowledgedAt *time.Time `json:"acknowledged_at,omitempty"`
+	DismissedAt    *time.Time `json:"dismissed_at,omitempty"`
+	ExpiresAt      *time.Time `json:"expires_at,omitempty"`
+}
+
+var CoreHomeAlertFields = struct {
+	ID             string
+	UserID         string
+	Domain         string
+	Source         string
+	Severity       string
+	Title          string
+	Body           string
+	Link           string
+	DedupeKey      string
+	CreatedAt      string
+	AcknowledgedAt string
+	DismissedAt    string
+	ExpiresAt      string
+}{
+	ID:             "id",
+	UserID:         "user_id",
+	Domain:         "domain",
+	Source:         "source",
+	Severity:       "severity",
+	Title:          "title",
+	Body:           "body",
+	Link:           "link",
+	DedupeKey:      "dedupe_key",
+	CreatedAt:      "created_at",
+	AcknowledgedAt: "acknowledged_at",
+	DismissedAt:    "dismissed_at",
+	ExpiresAt:      "expires_at",
+}
+
+func CoreHomeAlertService(c *db.Client) *db.Service[CoreHomeAlert] {
+	return db.NewService[CoreHomeAlert](c, Database, CoreHomeAlertTable)
+}
+
+const CoreHomeTileTable = "core_home_tiles"
+
+type CoreHomeTile struct {
+	ID        int64      `json:"id"`
+	Domain    string     `json:"domain"`
+	Key       string     `json:"key"`
+	Module    string     `json:"module"`
+	Title     string     `json:"title"`
+	Value     string     `json:"value"`
+	Detail    string     `json:"detail"`
+	Severity  string     `json:"severity"`
+	Link      string     `json:"link"`
+	Position  int32      `json:"position"`
+	UpdatedAt time.Time  `json:"updated_at"`
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+}
+
+var CoreHomeTileFields = struct {
+	ID        string
+	Domain    string
+	Key       string
+	Module    string
+	Title     string
+	Value     string
+	Detail    string
+	Severity  string
+	Link      string
+	Position  string
+	UpdatedAt string
+	ExpiresAt string
+}{
+	ID:        "id",
+	Domain:    "domain",
+	Key:       "key",
+	Module:    "module",
+	Title:     "title",
+	Value:     "value",
+	Detail:    "detail",
+	Severity:  "severity",
+	Link:      "link",
+	Position:  "position",
+	UpdatedAt: "updated_at",
+	ExpiresAt: "expires_at",
+}
+
+func CoreHomeTileService(c *db.Client) *db.Service[CoreHomeTile] {
+	return db.NewService[CoreHomeTile](c, Database, CoreHomeTileTable)
+}
+
+const CoreWorkItemTable = "core_work_items"
+
+type CoreWorkItem struct {
+	ID              int64      `json:"id"`
+	Provider        string     `json:"provider"`
+	Kind            string     `json:"kind"`
+	ExternalID      string     `json:"external_id"`
+	Key             string     `json:"key"`
+	Title           string     `json:"title"`
+	Status          string     `json:"status"`
+	Project         string     `json:"project"`
+	Assignee        string     `json:"assignee"`
+	URL             string     `json:"url"`
+	Priority        string     `json:"priority"`
+	RemoteUpdatedAt *time.Time `json:"remote_updated_at,omitempty"`
+	SyncedAt        time.Time  `json:"synced_at"`
+}
+
+var CoreWorkItemFields = struct {
+	ID              string
+	Provider        string
+	Kind            string
+	ExternalID      string
+	Key             string
+	Title           string
+	Status          string
+	Project         string
+	Assignee        string
+	URL             string
+	Priority        string
+	RemoteUpdatedAt string
+	SyncedAt        string
+}{
+	ID:              "id",
+	Provider:        "provider",
+	Kind:            "kind",
+	ExternalID:      "external_id",
+	Key:             "key",
+	Title:           "title",
+	Status:          "status",
+	Project:         "project",
+	Assignee:        "assignee",
+	URL:             "url",
+	Priority:        "priority",
+	RemoteUpdatedAt: "remote_updated_at",
+	SyncedAt:        "synced_at",
+}
+
+func CoreWorkItemService(c *db.Client) *db.Service[CoreWorkItem] {
+	return db.NewService[CoreWorkItem](c, Database, CoreWorkItemTable)
+}
+
 const EntDiscoveryCacheTable = "ent_discovery_cache"
 
 type EntDiscoveryCache struct {
@@ -350,6 +755,224 @@ var MessengerPushSubscriptionFields = struct {
 
 func MessengerPushSubscriptionService(c *db.Client) *db.Service[MessengerPushSubscription] {
 	return db.NewService[MessengerPushSubscription](c, Database, MessengerPushSubscriptionTable)
+}
+
+const MgmtAuditTable = "mgmt_audit"
+
+type MgmtAudit struct {
+	ID         int64     `json:"id"`
+	UserID     int64     `json:"user_id"`
+	Email      string    `json:"email"`
+	Module     string    `json:"module"`
+	Action     string    `json:"action"`
+	Target     string    `json:"target"`
+	Detail     string    `json:"detail"`
+	Ok         bool      `json:"ok"`
+	Error      string    `json:"error"`
+	DurationMs int64     `json:"duration_ms"`
+	CreatedAt  time.Time `json:"created_at"`
+}
+
+var MgmtAuditFields = struct {
+	ID         string
+	UserID     string
+	Email      string
+	Module     string
+	Action     string
+	Target     string
+	Detail     string
+	Ok         string
+	Error      string
+	DurationMs string
+	CreatedAt  string
+}{
+	ID:         "id",
+	UserID:     "user_id",
+	Email:      "email",
+	Module:     "module",
+	Action:     "action",
+	Target:     "target",
+	Detail:     "detail",
+	Ok:         "ok",
+	Error:      "error",
+	DurationMs: "duration_ms",
+	CreatedAt:  "created_at",
+}
+
+func MgmtAuditService(c *db.Client) *db.Service[MgmtAudit] {
+	return db.NewService[MgmtAudit](c, Database, MgmtAuditTable)
+}
+
+const MgmtCertSnapshotTable = "mgmt_cert_snapshots"
+
+type MgmtCertSnapshot struct {
+	ID        int64      `json:"id"`
+	Host      string     `json:"host"`
+	Port      int32      `json:"port"`
+	Subject   string     `json:"subject"`
+	Issuer    string     `json:"issuer"`
+	Sans      string     `json:"sans"`
+	NotBefore *time.Time `json:"not_before,omitempty"`
+	NotAfter  *time.Time `json:"not_after,omitempty"`
+	DaysLeft  int32      `json:"days_left"`
+	Error     string     `json:"error"`
+	CheckedAt time.Time  `json:"checked_at"`
+}
+
+var MgmtCertSnapshotFields = struct {
+	ID        string
+	Host      string
+	Port      string
+	Subject   string
+	Issuer    string
+	Sans      string
+	NotBefore string
+	NotAfter  string
+	DaysLeft  string
+	Error     string
+	CheckedAt string
+}{
+	ID:        "id",
+	Host:      "host",
+	Port:      "port",
+	Subject:   "subject",
+	Issuer:    "issuer",
+	Sans:      "sans",
+	NotBefore: "not_before",
+	NotAfter:  "not_after",
+	DaysLeft:  "days_left",
+	Error:     "error",
+	CheckedAt: "checked_at",
+}
+
+func MgmtCertSnapshotService(c *db.Client) *db.Service[MgmtCertSnapshot] {
+	return db.NewService[MgmtCertSnapshot](c, Database, MgmtCertSnapshotTable)
+}
+
+const MgmtSavedQueryTable = "mgmt_saved_queries"
+
+type MgmtSavedQuery struct {
+	ID         int64     `json:"id"`
+	UserID     int64     `json:"user_id"`
+	Connection string    `json:"connection"`
+	Name       string    `json:"name"`
+	Query      string    `json:"query"`
+	CreatedAt  time.Time `json:"created_at"`
+	UpdatedAt  time.Time `json:"updated_at"`
+}
+
+var MgmtSavedQueryFields = struct {
+	ID         string
+	UserID     string
+	Connection string
+	Name       string
+	Query      string
+	CreatedAt  string
+	UpdatedAt  string
+}{
+	ID:         "id",
+	UserID:     "user_id",
+	Connection: "connection",
+	Name:       "name",
+	Query:      "query",
+	CreatedAt:  "created_at",
+	UpdatedAt:  "updated_at",
+}
+
+func MgmtSavedQueryService(c *db.Client) *db.Service[MgmtSavedQuery] {
+	return db.NewService[MgmtSavedQuery](c, Database, MgmtSavedQueryTable)
+}
+
+const MgmtSpeedtestRunTable = "mgmt_speedtest_runs"
+
+type MgmtSpeedtestRun struct {
+	ID          int64     `json:"id"`
+	Iface       string    `json:"iface"`
+	MeasuredAt  time.Time `json:"measured_at"`
+	DownloadBps float64   `json:"download_bps"`
+	UploadBps   float64   `json:"upload_bps"`
+	PingMs      float64   `json:"ping_ms"`
+	JitterMs    float64   `json:"jitter_ms"`
+	PacketLoss  float64   `json:"packet_loss"`
+	Isp         string    `json:"isp"`
+	Server      string    `json:"server"`
+	ResultURL   string    `json:"result_url"`
+	CreatedAt   time.Time `json:"created_at"`
+}
+
+var MgmtSpeedtestRunFields = struct {
+	ID          string
+	Iface       string
+	MeasuredAt  string
+	DownloadBps string
+	UploadBps   string
+	PingMs      string
+	JitterMs    string
+	PacketLoss  string
+	Isp         string
+	Server      string
+	ResultURL   string
+	CreatedAt   string
+}{
+	ID:          "id",
+	Iface:       "iface",
+	MeasuredAt:  "measured_at",
+	DownloadBps: "download_bps",
+	UploadBps:   "upload_bps",
+	PingMs:      "ping_ms",
+	JitterMs:    "jitter_ms",
+	PacketLoss:  "packet_loss",
+	Isp:         "isp",
+	Server:      "server",
+	ResultURL:   "result_url",
+	CreatedAt:   "created_at",
+}
+
+func MgmtSpeedtestRunService(c *db.Client) *db.Service[MgmtSpeedtestRun] {
+	return db.NewService[MgmtSpeedtestRun](c, Database, MgmtSpeedtestRunTable)
+}
+
+const MgmtVpnHandshakeTable = "mgmt_vpn_handshakes"
+
+type MgmtVpnHandshake struct {
+	ID          int64     `json:"id"`
+	Peer        string    `json:"peer"`
+	PublicKey   string    `json:"public_key"`
+	EndpointIP  string    `json:"endpoint_ip"`
+	City        string    `json:"city"`
+	CountryCode string    `json:"country_code"`
+	HandshakeAt time.Time `json:"handshake_at"`
+	RxBytes     int64     `json:"rx_bytes"`
+	TxBytes     int64     `json:"tx_bytes"`
+	CreatedAt   time.Time `json:"created_at"`
+}
+
+var MgmtVpnHandshakeFields = struct {
+	ID          string
+	Peer        string
+	PublicKey   string
+	EndpointIP  string
+	City        string
+	CountryCode string
+	HandshakeAt string
+	RxBytes     string
+	TxBytes     string
+	CreatedAt   string
+}{
+	ID:          "id",
+	Peer:        "peer",
+	PublicKey:   "public_key",
+	EndpointIP:  "endpoint_ip",
+	City:        "city",
+	CountryCode: "country_code",
+	HandshakeAt: "handshake_at",
+	RxBytes:     "rx_bytes",
+	TxBytes:     "tx_bytes",
+	CreatedAt:   "created_at",
+}
+
+func MgmtVpnHandshakeService(c *db.Client) *db.Service[MgmtVpnHandshake] {
+	return db.NewService[MgmtVpnHandshake](c, Database, MgmtVpnHandshakeTable)
 }
 
 const PasswordCredentialTable = "password_credentials"

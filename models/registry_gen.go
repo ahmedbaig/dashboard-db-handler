@@ -11,12 +11,26 @@ func Register(r *registry.Registry) {
 	r.Add("dashboard", "auth_identities", &dashboard.AuthIdentity{})
 	r.Add("dashboard", "auth_passkeys", &dashboard.AuthPasskey{})
 	r.Add("dashboard", "auth_webauthn_handles", &dashboard.AuthWebauthnHandle{})
+	r.Add("dashboard", "core_calendar_events", &dashboard.CoreCalendarEvent{})
+	r.Add("dashboard", "core_calendar_sources", &dashboard.CoreCalendarSource{})
+	r.Add("dashboard", "core_finance_categories", &dashboard.CoreFinanceCategory{})
+	r.Add("dashboard", "core_finance_rules", &dashboard.CoreFinanceRule{})
+	r.Add("dashboard", "core_finance_statements", &dashboard.CoreFinanceStatement{})
+	r.Add("dashboard", "core_finance_transactions", &dashboard.CoreFinanceTransaction{})
+	r.Add("dashboard", "core_home_alerts", &dashboard.CoreHomeAlert{})
+	r.Add("dashboard", "core_home_tiles", &dashboard.CoreHomeTile{})
+	r.Add("dashboard", "core_work_items", &dashboard.CoreWorkItem{})
 	r.Add("dashboard", "ent_discovery_cache", &dashboard.EntDiscoveryCache{})
 	r.Add("dashboard", "ent_download_history", &dashboard.EntDownloadHistory{})
 	r.Add("dashboard", "ent_favourites", &dashboard.EntFavourite{})
 	r.Add("dashboard", "ent_watch_history", &dashboard.EntWatchHistory{})
 	r.Add("dashboard", "messenger_messages", &dashboard.MessengerMessage{})
 	r.Add("dashboard", "messenger_push_subscriptions", &dashboard.MessengerPushSubscription{})
+	r.Add("dashboard", "mgmt_audit", &dashboard.MgmtAudit{})
+	r.Add("dashboard", "mgmt_cert_snapshots", &dashboard.MgmtCertSnapshot{})
+	r.Add("dashboard", "mgmt_saved_queries", &dashboard.MgmtSavedQuery{})
+	r.Add("dashboard", "mgmt_speedtest_runs", &dashboard.MgmtSpeedtestRun{})
+	r.Add("dashboard", "mgmt_vpn_handshakes", &dashboard.MgmtVpnHandshake{})
 	r.Add("dashboard", "password_credentials", &dashboard.PasswordCredential{})
 	r.Add("dashboard", "user_features", &dashboard.UserFeature{})
 	r.Add("dashboard", "user_roles", &dashboard.UserRole{})
@@ -25,6 +39,6 @@ func Register(r *registry.Registry) {
 
 func All() map[string][]any {
 	return map[string][]any{
-		"dashboard": {&dashboard.AuthIdentity{}, &dashboard.AuthPasskey{}, &dashboard.AuthWebauthnHandle{}, &dashboard.EntDiscoveryCache{}, &dashboard.EntDownloadHistory{}, &dashboard.EntFavourite{}, &dashboard.EntWatchHistory{}, &dashboard.MessengerMessage{}, &dashboard.MessengerPushSubscription{}, &dashboard.PasswordCredential{}, &dashboard.UserFeature{}, &dashboard.UserRole{}, &dashboard.User{}},
+		"dashboard": {&dashboard.AuthIdentity{}, &dashboard.AuthPasskey{}, &dashboard.AuthWebauthnHandle{}, &dashboard.CoreCalendarEvent{}, &dashboard.CoreCalendarSource{}, &dashboard.CoreFinanceCategory{}, &dashboard.CoreFinanceRule{}, &dashboard.CoreFinanceStatement{}, &dashboard.CoreFinanceTransaction{}, &dashboard.CoreHomeAlert{}, &dashboard.CoreHomeTile{}, &dashboard.CoreWorkItem{}, &dashboard.EntDiscoveryCache{}, &dashboard.EntDownloadHistory{}, &dashboard.EntFavourite{}, &dashboard.EntWatchHistory{}, &dashboard.MessengerMessage{}, &dashboard.MessengerPushSubscription{}, &dashboard.MgmtAudit{}, &dashboard.MgmtCertSnapshot{}, &dashboard.MgmtSavedQuery{}, &dashboard.MgmtSpeedtestRun{}, &dashboard.MgmtVpnHandshake{}, &dashboard.PasswordCredential{}, &dashboard.UserFeature{}, &dashboard.UserRole{}, &dashboard.User{}},
 	}
 }
