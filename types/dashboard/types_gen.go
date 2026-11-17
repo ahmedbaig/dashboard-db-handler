@@ -10,6 +10,105 @@ import (
 
 const Database = "dashboard"
 
+const AuthIdentityTable = "auth_identities"
+
+type AuthIdentity struct {
+	ID         int64      `json:"id"`
+	UserID     int64      `json:"user_id"`
+	Provider   string     `json:"provider"`
+	Subject    string     `json:"subject"`
+	Email      string     `json:"email"`
+	CreatedAt  time.Time  `json:"created_at"`
+	LastUsedAt *time.Time `json:"last_used_at,omitempty"`
+}
+
+var AuthIdentityFields = struct {
+	ID         string
+	UserID     string
+	Provider   string
+	Subject    string
+	Email      string
+	CreatedAt  string
+	LastUsedAt string
+}{
+	ID:         "id",
+	UserID:     "user_id",
+	Provider:   "provider",
+	Subject:    "subject",
+	Email:      "email",
+	CreatedAt:  "created_at",
+	LastUsedAt: "last_used_at",
+}
+
+func AuthIdentityService(c *db.Client) *db.Service[AuthIdentity] {
+	return db.NewService[AuthIdentity](c, Database, AuthIdentityTable)
+}
+
+const AuthPasskeyTable = "auth_passkeys"
+
+type AuthPasskey struct {
+	ID           int64      `json:"id"`
+	UserID       int64      `json:"user_id"`
+	CredentialID string     `json:"credential_id"`
+	PublicKey    string     `json:"public_key"`
+	SignCount    int64      `json:"sign_count"`
+	Transports   string     `json:"transports"`
+	Aaguid       string     `json:"aaguid"`
+	Name         string     `json:"name"`
+	Credential   string     `json:"credential"`
+	CreatedAt    time.Time  `json:"created_at"`
+	LastUsedAt   *time.Time `json:"last_used_at,omitempty"`
+}
+
+var AuthPasskeyFields = struct {
+	ID           string
+	UserID       string
+	CredentialID string
+	PublicKey    string
+	SignCount    string
+	Transports   string
+	Aaguid       string
+	Name         string
+	Credential   string
+	CreatedAt    string
+	LastUsedAt   string
+}{
+	ID:           "id",
+	UserID:       "user_id",
+	CredentialID: "credential_id",
+	PublicKey:    "public_key",
+	SignCount:    "sign_count",
+	Transports:   "transports",
+	Aaguid:       "aaguid",
+	Name:         "name",
+	Credential:   "credential",
+	CreatedAt:    "created_at",
+	LastUsedAt:   "last_used_at",
+}
+
+func AuthPasskeyService(c *db.Client) *db.Service[AuthPasskey] {
+	return db.NewService[AuthPasskey](c, Database, AuthPasskeyTable)
+}
+
+const AuthWebauthnHandleTable = "auth_webauthn_handles"
+
+type AuthWebauthnHandle struct {
+	UserID int64  `json:"user_id"`
+	Handle string `json:"handle"`
+}
+
+var AuthWebauthnHandleFields = struct {
+	UserID string
+	Handle string
+}{
+	UserID: "user_id",
+	Handle: "handle",
+}
+
+func AuthWebauthnHandleService(c *db.Client) *db.Service[AuthWebauthnHandle] {
+	return db.NewService[AuthWebauthnHandle](c, Database, AuthWebauthnHandleTable)
+}
+
 const MessengerMessageTable = "messenger_messages"
 
 type MessengerMessage struct {

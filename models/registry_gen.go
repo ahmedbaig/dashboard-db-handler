@@ -8,6 +8,9 @@ import (
 )
 
 func Register(r *registry.Registry) {
+	r.Add("dashboard", "auth_identities", &dashboard.AuthIdentity{})
+	r.Add("dashboard", "auth_passkeys", &dashboard.AuthPasskey{})
+	r.Add("dashboard", "auth_webauthn_handles", &dashboard.AuthWebauthnHandle{})
 	r.Add("dashboard", "messenger_messages", &dashboard.MessengerMessage{})
 	r.Add("dashboard", "messenger_push_subscriptions", &dashboard.MessengerPushSubscription{})
 	r.Add("dashboard", "password_credentials", &dashboard.PasswordCredential{})
@@ -18,6 +21,6 @@ func Register(r *registry.Registry) {
 
 func All() map[string][]any {
 	return map[string][]any{
-		"dashboard": {&dashboard.MessengerMessage{}, &dashboard.MessengerPushSubscription{}, &dashboard.PasswordCredential{}, &dashboard.UserFeature{}, &dashboard.UserRole{}, &dashboard.User{}},
+		"dashboard": {&dashboard.AuthIdentity{}, &dashboard.AuthPasskey{}, &dashboard.AuthWebauthnHandle{}, &dashboard.MessengerMessage{}, &dashboard.MessengerPushSubscription{}, &dashboard.PasswordCredential{}, &dashboard.UserFeature{}, &dashboard.UserRole{}, &dashboard.User{}},
 	}
 }
