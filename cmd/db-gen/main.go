@@ -17,9 +17,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/ahmedbaig/go-backend-config"
 	"github.com/ahmedbaig/dashboard-db-handler/internal/appconfig"
 	"github.com/ahmedbaig/dashboard-db-handler/internal/connections"
+	"github.com/ahmedbaig/go-backend-config"
 	"gorm.io/gen"
 )
 

@@ -7,7 +7,6 @@ import (
 	"net"
 	"os"
 
-	"github.com/ahmedbaig/go-backend-config"
 	"github.com/ahmedbaig/dashboard-db-handler/internal/api"
 	"github.com/ahmedbaig/dashboard-db-handler/internal/appconfig"
 	"github.com/ahmedbaig/dashboard-db-handler/internal/connections"
@@ -17,6 +16,7 @@ import (
 	"github.com/ahmedbaig/dashboard-db-handler/internal/kv"
 	"github.com/ahmedbaig/dashboard-db-handler/internal/registry"
 	"github.com/ahmedbaig/dashboard-db-handler/models"
+	"github.com/ahmedbaig/go-backend-config"
 	"github.com/ahmedbaig/go-backend-http"
 	"github.com/ahmedbaig/go-backend-logging"
 	"github.com/ahmedbaig/go-backend-monitoring"
