@@ -109,6 +109,148 @@ func AuthWebauthnHandleService(c *db.Client) *db.Service[AuthWebauthnHandle] {
 	return db.NewService[AuthWebauthnHandle](c, Database, AuthWebauthnHandleTable)
 }
 
+const EntDiscoveryCacheTable = "ent_discovery_cache"
+
+type EntDiscoveryCache struct {
+	Key       string    `json:"key"`
+	Payload   string    `json:"payload"`
+	FetchedAt time.Time `json:"fetched_at"`
+	ExpiresAt time.Time `json:"expires_at"`
+}
+
+var EntDiscoveryCacheFields = struct {
+	Key       string
+	Payload   string
+	FetchedAt string
+	ExpiresAt string
+}{
+	Key:       "key",
+	Payload:   "payload",
+	FetchedAt: "fetched_at",
+	ExpiresAt: "expires_at",
+}
+
+func EntDiscoveryCacheService(c *db.Client) *db.Service[EntDiscoveryCache] {
+	return db.NewService[EntDiscoveryCache](c, Database, EntDiscoveryCacheTable)
+}
+
+const EntDownloadHistoryTable = "ent_download_history"
+
+type EntDownloadHistory struct {
+	ID          int64      `json:"id"`
+	UserID      *int64     `json:"user_id,omitempty"`
+	Hash        string     `json:"hash"`
+	Name        string     `json:"name"`
+	SizeBytes   int64      `json:"size_bytes"`
+	Status      string     `json:"status"`
+	Source      string     `json:"source"`
+	MovedTo     string     `json:"moved_to"`
+	AddedAt     time.Time  `json:"added_at"`
+	CompletedAt *time.Time `json:"completed_at,omitempty"`
+	UpdatedAt   time.Time  `json:"updated_at"`
+}
+
+var EntDownloadHistoryFields = struct {
+	ID          string
+	UserID      string
+	Hash        string
+	Name        string
+	SizeBytes   string
+	Status      string
+	Source      string
+	MovedTo     string
+	AddedAt     string
+	CompletedAt string
+	UpdatedAt   string
+}{
+	ID:          "id",
+	UserID:      "user_id",
+	Hash:        "hash",
+	Name:        "name",
+	SizeBytes:   "size_bytes",
+	Status:      "status",
+	Source:      "source",
+	MovedTo:     "moved_to",
+	AddedAt:     "added_at",
+	CompletedAt: "completed_at",
+	UpdatedAt:   "updated_at",
+}
+
+func EntDownloadHistoryService(c *db.Client) *db.Service[EntDownloadHistory] {
+	return db.NewService[EntDownloadHistory](c, Database, EntDownloadHistoryTable)
+}
+
+const EntFavouriteTable = "ent_favourites"
+
+type EntFavourite struct {
+	ID        int64     `json:"id"`
+	UserID    int64     `json:"user_id"`
+	Kind      string    `json:"kind"`
+	Ref       string    `json:"ref"`
+	Title     string    `json:"title"`
+	CreatedAt time.Time `json:"created_at"`
+}
+
+var EntFavouriteFields = struct {
+	ID        string
+	UserID    string
+	Kind      string
+	Ref       string
+	Title     string
+	CreatedAt string
+}{
+	ID:        "id",
+	UserID:    "user_id",
+	Kind:      "kind",
+	Ref:       "ref",
+	Title:     "title",
+	CreatedAt: "created_at",
+}
+
+func EntFavouriteService(c *db.Client) *db.Service[EntFavourite] {
+	return db.NewService[EntFavourite](c, Database, EntFavouriteTable)
+}
+
+const EntWatchHistoryTable = "ent_watch_history"
+
+type EntWatchHistory struct {
+	ID              int64     `json:"id"`
+	UserID          int64     `json:"user_id"`
+	Source          string    `json:"source"`
+	ItemID          string    `json:"item_id"`
+	Title           string    `json:"title"`
+	Kind            string    `json:"kind"`
+	PositionSeconds int64     `json:"position_seconds"`
+	DurationSeconds int64     `json:"duration_seconds"`
+	WatchedAt       time.Time `json:"watched_at"`
+}
+
+var EntWatchHistoryFields = struct {
+	ID              string
+	UserID          string
+	Source          string
+	ItemID          string
+	Title           string
+	Kind            string
+	PositionSeconds string
+	DurationSeconds string
+	WatchedAt       string
+}{
+	ID:              "id",
+	UserID:          "user_id",
+	Source:          "source",
+	ItemID:          "item_id",
+	Title:           "title",
+	Kind:            "kind",
+	PositionSeconds: "position_seconds",
+	DurationSeconds: "duration_seconds",
+	WatchedAt:       "watched_at",
+}
+
+func EntWatchHistoryService(c *db.Client) *db.Service[EntWatchHistory] {
+	return db.NewService[EntWatchHistory](c, Database, EntWatchHistoryTable)
+}
+
 const MessengerMessageTable = "messenger_messages"
 
 type MessengerMessage struct {
