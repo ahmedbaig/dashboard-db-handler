@@ -24,6 +24,11 @@ func Register(r *registry.Registry) {
 	r.Add("dashboard", "ent_download_history", &dashboard.EntDownloadHistory{})
 	r.Add("dashboard", "ent_favourites", &dashboard.EntFavourite{})
 	r.Add("dashboard", "ent_watch_history", &dashboard.EntWatchHistory{})
+	r.Add("dashboard", "info_bulletin_items", &dashboard.InfoBulletinItem{})
+	r.Add("dashboard", "info_bulletin_notices", &dashboard.InfoBulletinNotice{})
+	r.Add("dashboard", "info_car_trips", &dashboard.InfoCarTrip{})
+	r.Add("dashboard", "info_route_samples", &dashboard.InfoRouteSample{})
+	r.Add("dashboard", "info_routes", &dashboard.InfoRoute{})
 	r.Add("dashboard", "messenger_messages", &dashboard.MessengerMessage{})
 	r.Add("dashboard", "messenger_push_subscriptions", &dashboard.MessengerPushSubscription{})
 	r.Add("dashboard", "mgmt_audit", &dashboard.MgmtAudit{})
@@ -39,6 +44,6 @@ func Register(r *registry.Registry) {
 
 func All() map[string][]any {
 	return map[string][]any{
-		"dashboard": {&dashboard.AuthIdentity{}, &dashboard.AuthPasskey{}, &dashboard.AuthWebauthnHandle{}, &dashboard.CoreCalendarEvent{}, &dashboard.CoreCalendarSource{}, &dashboard.CoreFinanceCategory{}, &dashboard.CoreFinanceRule{}, &dashboard.CoreFinanceStatement{}, &dashboard.CoreFinanceTransaction{}, &dashboard.CoreHomeAlert{}, &dashboard.CoreHomeTile{}, &dashboard.CoreWorkItem{}, &dashboard.EntDiscoveryCache{}, &dashboard.EntDownloadHistory{}, &dashboard.EntFavourite{}, &dashboard.EntWatchHistory{}, &dashboard.MessengerMessage{}, &dashboard.MessengerPushSubscription{}, &dashboard.MgmtAudit{}, &dashboard.MgmtCertSnapshot{}, &dashboard.MgmtSavedQuery{}, &dashboard.MgmtSpeedtestRun{}, &dashboard.MgmtVpnHandshake{}, &dashboard.PasswordCredential{}, &dashboard.UserFeature{}, &dashboard.UserRole{}, &dashboard.User{}},
+		"dashboard": {&dashboard.AuthIdentity{}, &dashboard.AuthPasskey{}, &dashboard.AuthWebauthnHandle{}, &dashboard.CoreCalendarEvent{}, &dashboard.CoreCalendarSource{}, &dashboard.CoreFinanceCategory{}, &dashboard.CoreFinanceRule{}, &dashboard.CoreFinanceStatement{}, &dashboard.CoreFinanceTransaction{}, &dashboard.CoreHomeAlert{}, &dashboard.CoreHomeTile{}, &dashboard.CoreWorkItem{}, &dashboard.EntDiscoveryCache{}, &dashboard.EntDownloadHistory{}, &dashboard.EntFavourite{}, &dashboard.EntWatchHistory{}, &dashboard.InfoBulletinItem{}, &dashboard.InfoBulletinNotice{}, &dashboard.InfoCarTrip{}, &dashboard.InfoRouteSample{}, &dashboard.InfoRoute{}, &dashboard.MessengerMessage{}, &dashboard.MessengerPushSubscription{}, &dashboard.MgmtAudit{}, &dashboard.MgmtCertSnapshot{}, &dashboard.MgmtSavedQuery{}, &dashboard.MgmtSpeedtestRun{}, &dashboard.MgmtVpnHandshake{}, &dashboard.PasswordCredential{}, &dashboard.UserFeature{}, &dashboard.UserRole{}, &dashboard.User{}},
 	}
 }

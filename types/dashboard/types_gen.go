@@ -656,6 +656,245 @@ func EntWatchHistoryService(c *db.Client) *db.Service[EntWatchHistory] {
 	return db.NewService[EntWatchHistory](c, Database, EntWatchHistoryTable)
 }
 
+const InfoBulletinItemTable = "info_bulletin_items"
+
+type InfoBulletinItem struct {
+	ID          int64     `json:"id"`
+	FeedID      string    `json:"feed_id"`
+	GUID        string    `json:"guid"`
+	Title       string    `json:"title"`
+	Link        string    `json:"link"`
+	Summary     string    `json:"summary"`
+	Author      string    `json:"author"`
+	ImageURL    string    `json:"image_url"`
+	PublishedAt time.Time `json:"published_at"`
+	FetchedAt   time.Time `json:"fetched_at"`
+}
+
+var InfoBulletinItemFields = struct {
+	ID          string
+	FeedID      string
+	GUID        string
+	Title       string
+	Link        string
+	Summary     string
+	Author      string
+	ImageURL    string
+	PublishedAt string
+	FetchedAt   string
+}{
+	ID:          "id",
+	FeedID:      "feed_id",
+	GUID:        "guid",
+	Title:       "title",
+	Link:        "link",
+	Summary:     "summary",
+	Author:      "author",
+	ImageURL:    "image_url",
+	PublishedAt: "published_at",
+	FetchedAt:   "fetched_at",
+}
+
+func InfoBulletinItemService(c *db.Client) *db.Service[InfoBulletinItem] {
+	return db.NewService[InfoBulletinItem](c, Database, InfoBulletinItemTable)
+}
+
+const InfoBulletinNoticeTable = "info_bulletin_notices"
+
+type InfoBulletinNotice struct {
+	ID        int64      `json:"id"`
+	Title     string     `json:"title"`
+	Body      string     `json:"body"`
+	Level     string     `json:"level"`
+	Pinned    bool       `json:"pinned"`
+	StartsAt  time.Time  `json:"starts_at"`
+	EndsAt    *time.Time `json:"ends_at,omitempty"`
+	CreatedBy *int64     `json:"created_by,omitempty"`
+	CreatedAt time.Time  `json:"created_at"`
+	UpdatedAt time.Time  `json:"updated_at"`
+}
+
+var InfoBulletinNoticeFields = struct {
+	ID        string
+	Title     string
+	Body      string
+	Level     string
+	Pinned    string
+	StartsAt  string
+	EndsAt    string
+	CreatedBy string
+	CreatedAt string
+	UpdatedAt string
+}{
+	ID:        "id",
+	Title:     "title",
+	Body:      "body",
+	Level:     "level",
+	Pinned:    "pinned",
+	StartsAt:  "starts_at",
+	EndsAt:    "ends_at",
+	CreatedBy: "created_by",
+	CreatedAt: "created_at",
+	UpdatedAt: "updated_at",
+}
+
+func InfoBulletinNoticeService(c *db.Client) *db.Service[InfoBulletinNotice] {
+	return db.NewService[InfoBulletinNotice](c, Database, InfoBulletinNoticeTable)
+}
+
+const InfoCarTripTable = "info_car_trips"
+
+type InfoCarTrip struct {
+	ID             int64     `json:"id"`
+	VehicleID      string    `json:"vehicle_id"`
+	StartedAt      time.Time `json:"started_at"`
+	EndedAt        time.Time `json:"ended_at"`
+	DistanceKm     float64   `json:"distance_km"`
+	StartOdometer  float64   `json:"start_odometer"`
+	EndOdometer    float64   `json:"end_odometer"`
+	StartBattery   float64   `json:"start_battery"`
+	EndBattery     float64   `json:"end_battery"`
+	EnergyKwh      float64   `json:"energy_kwh"`
+	MaxSpeedKmh    float64   `json:"max_speed_kmh"`
+	StartLatitude  *float64  `json:"start_latitude,omitempty"`
+	StartLongitude *float64  `json:"start_longitude,omitempty"`
+	EndLatitude    *float64  `json:"end_latitude,omitempty"`
+	EndLongitude   *float64  `json:"end_longitude,omitempty"`
+	CreatedAt      time.Time `json:"created_at"`
+}
+
+var InfoCarTripFields = struct {
+	ID             string
+	VehicleID      string
+	StartedAt      string
+	EndedAt        string
+	DistanceKm     string
+	StartOdometer  string
+	EndOdometer    string
+	StartBattery   string
+	EndBattery     string
+	EnergyKwh      string
+	MaxSpeedKmh    string
+	StartLatitude  string
+	StartLongitude string
+	EndLatitude    string
+	EndLongitude   string
+	CreatedAt      string
+}{
+	ID:             "id",
+	VehicleID:      "vehicle_id",
+	StartedAt:      "started_at",
+	EndedAt:        "ended_at",
+	DistanceKm:     "distance_km",
+	StartOdometer:  "start_odometer",
+	EndOdometer:    "end_odometer",
+	StartBattery:   "start_battery",
+	EndBattery:     "end_battery",
+	EnergyKwh:      "energy_kwh",
+	MaxSpeedKmh:    "max_speed_kmh",
+	StartLatitude:  "start_latitude",
+	StartLongitude: "start_longitude",
+	EndLatitude:    "end_latitude",
+	EndLongitude:   "end_longitude",
+	CreatedAt:      "created_at",
+}
+
+func InfoCarTripService(c *db.Client) *db.Service[InfoCarTrip] {
+	return db.NewService[InfoCarTrip](c, Database, InfoCarTripTable)
+}
+
+const InfoRouteSampleTable = "info_route_samples"
+
+type InfoRouteSample struct {
+	ID        int64     `json:"id"`
+	RouteID   int64     `json:"route_id"`
+	SampledAt time.Time `json:"sampled_at"`
+	Weekday   int16     `json:"weekday"`
+	Slot      int16     `json:"slot"`
+	DurationS int32     `json:"duration_s"`
+	TypicalS  int32     `json:"typical_s"`
+	DelayS    int32     `json:"delay_s"`
+	DistanceM int32     `json:"distance_m"`
+	Provider  string    `json:"provider"`
+}
+
+var InfoRouteSampleFields = struct {
+	ID        string
+	RouteID   string
+	SampledAt string
+	Weekday   string
+	Slot      string
+	DurationS string
+	TypicalS  string
+	DelayS    string
+	DistanceM string
+	Provider  string
+}{
+	ID:        "id",
+	RouteID:   "route_id",
+	SampledAt: "sampled_at",
+	Weekday:   "weekday",
+	Slot:      "slot",
+	DurationS: "duration_s",
+	TypicalS:  "typical_s",
+	DelayS:    "delay_s",
+	DistanceM: "distance_m",
+	Provider:  "provider",
+}
+
+func InfoRouteSampleService(c *db.Client) *db.Service[InfoRouteSample] {
+	return db.NewService[InfoRouteSample](c, Database, InfoRouteSampleTable)
+}
+
+const InfoRouteTable = "info_routes"
+
+type InfoRoute struct {
+	ID                   int64     `json:"id"`
+	UserID               int64     `json:"user_id"`
+	Name                 string    `json:"name"`
+	OriginLabel          string    `json:"origin_label"`
+	OriginLatitude       float64   `json:"origin_latitude"`
+	OriginLongitude      float64   `json:"origin_longitude"`
+	DestinationLabel     string    `json:"destination_label"`
+	DestinationLatitude  float64   `json:"destination_latitude"`
+	DestinationLongitude float64   `json:"destination_longitude"`
+	Active               bool      `json:"active"`
+	CreatedAt            time.Time `json:"created_at"`
+	UpdatedAt            time.Time `json:"updated_at"`
+}
+
+var InfoRouteFields = struct {
+	ID                   string
+	UserID               string
+	Name                 string
+	OriginLabel          string
+	OriginLatitude       string
+	OriginLongitude      string
+	DestinationLabel     string
+	DestinationLatitude  string
+	DestinationLongitude string
+	Active               string
+	CreatedAt            string
+	UpdatedAt            string
+}{
+	ID:                   "id",
+	UserID:               "user_id",
+	Name:                 "name",
+	OriginLabel:          "origin_label",
+	OriginLatitude:       "origin_latitude",
+	OriginLongitude:      "origin_longitude",
+	DestinationLabel:     "destination_label",
+	DestinationLatitude:  "destination_latitude",
+	DestinationLongitude: "destination_longitude",
+	Active:               "active",
+	CreatedAt:            "created_at",
+	UpdatedAt:            "updated_at",
+}
+
+func InfoRouteService(c *db.Client) *db.Service[InfoRoute] {
+	return db.NewService[InfoRoute](c, Database, InfoRouteTable)
+}
+
 const MessengerMessageTable = "messenger_messages"
 
 type MessengerMessage struct {
