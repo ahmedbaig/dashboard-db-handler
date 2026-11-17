@@ -1,0 +1,10 @@
+{
+  "port": 8090,
+  "grpcPort": 9090,
+  "host": "0.0.0.0",
+  "environment": "localhost",
+  "requestTimeout": "30s",
+  "defaultTake": 100,
+  "maxTake": 1000,
+  "apiKeys": ["change-me"]
+}
