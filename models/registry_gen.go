@@ -31,6 +31,7 @@ func Register(r *registry.Registry) {
 	r.Add("dashboard", "ent_download_history", &dashboard.EntDownloadHistory{})
 	r.Add("dashboard", "ent_favourites", &dashboard.EntFavourite{})
 	r.Add("dashboard", "ent_watch_history", &dashboard.EntWatchHistory{})
+	r.Add("dashboard", "ent_watchlist", &dashboard.EntWatchlist{})
 	r.Add("dashboard", "info_bulletin_items", &dashboard.InfoBulletinItem{})
 	r.Add("dashboard", "info_bulletin_notices", &dashboard.InfoBulletinNotice{})
 	r.Add("dashboard", "info_car_trips", &dashboard.InfoCarTrip{})
@@ -51,6 +52,6 @@ func Register(r *registry.Registry) {
 
 func All() map[string][]any {
 	return map[string][]any{
-		"dashboard": {&dashboard.AuthIdentity{}, &dashboard.AuthPasskey{}, &dashboard.AuthWebauthnHandle{}, &dashboard.CoreCalendarEvent{}, &dashboard.CoreCalendarIssueResolution{}, &dashboard.CoreCalendarOwnEvent{}, &dashboard.CoreCalendarPlugin{}, &dashboard.CoreCalendarSource{}, &dashboard.CoreFinanceCategory{}, &dashboard.CoreFinanceReminder{}, &dashboard.CoreFinanceRule{}, &dashboard.CoreFinanceStatement{}, &dashboard.CoreFinanceTransaction{}, &dashboard.CoreHomeAlert{}, &dashboard.CoreHomeTile{}, &dashboard.CoreNotesState{}, &dashboard.CoreWorkFocusSession{}, &dashboard.CoreWorkItem{}, &dashboard.CoreWorkLog{}, &dashboard.EntDiscoveryCache{}, &dashboard.EntDownloadHistory{}, &dashboard.EntFavourite{}, &dashboard.EntWatchHistory{}, &dashboard.InfoBulletinItem{}, &dashboard.InfoBulletinNotice{}, &dashboard.InfoCarTrip{}, &dashboard.InfoRouteSample{}, &dashboard.InfoRoute{}, &dashboard.MessengerMessage{}, &dashboard.MessengerPushSubscription{}, &dashboard.MgmtAudit{}, &dashboard.MgmtCertSnapshot{}, &dashboard.MgmtSavedQuery{}, &dashboard.MgmtSpeedtestRun{}, &dashboard.MgmtVpnHandshake{}, &dashboard.PasswordCredential{}, &dashboard.UserFeature{}, &dashboard.UserRole{}, &dashboard.User{}},
+		"dashboard": {&dashboard.AuthIdentity{}, &dashboard.AuthPasskey{}, &dashboard.AuthWebauthnHandle{}, &dashboard.CoreCalendarEvent{}, &dashboard.CoreCalendarIssueResolution{}, &dashboard.CoreCalendarOwnEvent{}, &dashboard.CoreCalendarPlugin{}, &dashboard.CoreCalendarSource{}, &dashboard.CoreFinanceCategory{}, &dashboard.CoreFinanceReminder{}, &dashboard.CoreFinanceRule{}, &dashboard.CoreFinanceStatement{}, &dashboard.CoreFinanceTransaction{}, &dashboard.CoreHomeAlert{}, &dashboard.CoreHomeTile{}, &dashboard.CoreNotesState{}, &dashboard.CoreWorkFocusSession{}, &dashboard.CoreWorkItem{}, &dashboard.CoreWorkLog{}, &dashboard.EntDiscoveryCache{}, &dashboard.EntDownloadHistory{}, &dashboard.EntFavourite{}, &dashboard.EntWatchHistory{}, &dashboard.EntWatchlist{}, &dashboard.InfoBulletinItem{}, &dashboard.InfoBulletinNotice{}, &dashboard.InfoCarTrip{}, &dashboard.InfoRouteSample{}, &dashboard.InfoRoute{}, &dashboard.MessengerMessage{}, &dashboard.MessengerPushSubscription{}, &dashboard.MgmtAudit{}, &dashboard.MgmtCertSnapshot{}, &dashboard.MgmtSavedQuery{}, &dashboard.MgmtSpeedtestRun{}, &dashboard.MgmtVpnHandshake{}, &dashboard.PasswordCredential{}, &dashboard.UserFeature{}, &dashboard.UserRole{}, &dashboard.User{}},
 	}
 }

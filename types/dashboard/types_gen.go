@@ -888,6 +888,61 @@ func EntWatchHistoryService(c *db.Client) *db.Service[EntWatchHistory] {
 	return db.NewService[EntWatchHistory](c, Database, EntWatchHistoryTable)
 }
 
+const EntWatchlistTable = "ent_watchlist"
+
+type EntWatchlist struct {
+	ID        int64     `json:"id"`
+	UserID    int64     `json:"user_id"`
+	TitleID   string    `json:"title_id"`
+	Source    string    `json:"source"`
+	Kind      string    `json:"kind"`
+	Name      string    `json:"name"`
+	Year      int32     `json:"year"`
+	Overview  string    `json:"overview"`
+	PosterURL string    `json:"poster_url"`
+	Rating    float64   `json:"rating"`
+	TmdbID    int64     `json:"tmdb_id"`
+	ImdbID    string    `json:"imdb_id"`
+	Magnet    string    `json:"magnet"`
+	CreatedAt time.Time `json:"created_at"`
+}
+
+var EntWatchlistFields = struct {
+	ID        string
+	UserID    string
+	TitleID   string
+	Source    string
+	Kind      string
+	Name      string
+	Year      string
+	Overview  string
+	PosterURL string
+	Rating    string
+	TmdbID    string
+	ImdbID    string
+	Magnet    string
+	CreatedAt string
+}{
+	ID:        "id",
+	UserID:    "user_id",
+	TitleID:   "title_id",
+	Source:    "source",
+	Kind:      "kind",
+	Name:      "name",
+	Year:      "year",
+	Overview:  "overview",
+	PosterURL: "poster_url",
+	Rating:    "rating",
+	TmdbID:    "tmdb_id",
+	ImdbID:    "imdb_id",
+	Magnet:    "magnet",
+	CreatedAt: "created_at",
+}
+
+func EntWatchlistService(c *db.Client) *db.Service[EntWatchlist] {
+	return db.NewService[EntWatchlist](c, Database, EntWatchlistTable)
+}
+
 const InfoBulletinItemTable = "info_bulletin_items"
 
 type InfoBulletinItem struct {
