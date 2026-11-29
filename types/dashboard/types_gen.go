@@ -158,6 +158,114 @@ func CoreCalendarEventService(c *db.Client) *db.Service[CoreCalendarEvent] {
 	return db.NewService[CoreCalendarEvent](c, Database, CoreCalendarEventTable)
 }
 
+const CoreCalendarIssueResolutionTable = "core_calendar_issue_resolutions"
+
+type CoreCalendarIssueResolution struct {
+	ID            int64     `json:"id"`
+	UserID        int64     `json:"user_id"`
+	IssueID       string    `json:"issue_id"`
+	Action        string    `json:"action"`
+	HiddenEventID *int64    `json:"hidden_event_id,omitempty"`
+	CreatedAt     time.Time `json:"created_at"`
+}
+
+var CoreCalendarIssueResolutionFields = struct {
+	ID            string
+	UserID        string
+	IssueID       string
+	Action        string
+	HiddenEventID string
+	CreatedAt     string
+}{
+	ID:            "id",
+	UserID:        "user_id",
+	IssueID:       "issue_id",
+	Action:        "action",
+	HiddenEventID: "hidden_event_id",
+	CreatedAt:     "created_at",
+}
+
+func CoreCalendarIssueResolutionService(c *db.Client) *db.Service[CoreCalendarIssueResolution] {
+	return db.NewService[CoreCalendarIssueResolution](c, Database, CoreCalendarIssueResolutionTable)
+}
+
+const CoreCalendarOwnEventTable = "core_calendar_own_events"
+
+type CoreCalendarOwnEvent struct {
+	ID          int64     `json:"id"`
+	UserID      int64     `json:"user_id"`
+	SourceID    string    `json:"source_id"`
+	UID         string    `json:"uid"`
+	StartsAt    time.Time `json:"starts_at"`
+	EndsAt      time.Time `json:"ends_at"`
+	AllDay      bool      `json:"all_day"`
+	Title       string    `json:"title"`
+	Location    string    `json:"location"`
+	Description string    `json:"description"`
+	Status      string    `json:"status"`
+	CreatedAt   time.Time `json:"created_at"`
+}
+
+var CoreCalendarOwnEventFields = struct {
+	ID          string
+	UserID      string
+	SourceID    string
+	UID         string
+	StartsAt    string
+	EndsAt      string
+	AllDay      string
+	Title       string
+	Location    string
+	Description string
+	Status      string
+	CreatedAt   string
+}{
+	ID:          "id",
+	UserID:      "user_id",
+	SourceID:    "source_id",
+	UID:         "uid",
+	StartsAt:    "starts_at",
+	EndsAt:      "ends_at",
+	AllDay:      "all_day",
+	Title:       "title",
+	Location:    "location",
+	Description: "description",
+	Status:      "status",
+	CreatedAt:   "created_at",
+}
+
+func CoreCalendarOwnEventService(c *db.Client) *db.Service[CoreCalendarOwnEvent] {
+	return db.NewService[CoreCalendarOwnEvent](c, Database, CoreCalendarOwnEventTable)
+}
+
+const CoreCalendarPluginTable = "core_calendar_plugins"
+
+type CoreCalendarPlugin struct {
+	ID        int64     `json:"id"`
+	UserID    int64     `json:"user_id"`
+	Name      string    `json:"name"`
+	Enabled   bool      `json:"enabled"`
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+var CoreCalendarPluginFields = struct {
+	ID        string
+	UserID    string
+	Name      string
+	Enabled   string
+	UpdatedAt string
+}{
+	ID:        "id",
+	UserID:    "user_id",
+	Name:      "name",
+	Enabled:   "enabled",
+	UpdatedAt: "updated_at",
+}
+
+func CoreCalendarPluginService(c *db.Client) *db.Service[CoreCalendarPlugin] {
+	return db.NewService[CoreCalendarPlugin](c, Database, CoreCalendarPluginTable)
+}
+
 const CoreCalendarSourceTable = "core_calendar_sources"
 
 type CoreCalendarSource struct {
@@ -230,6 +338,31 @@ var CoreFinanceCategoryFields = struct {
 
 func CoreFinanceCategoryService(c *db.Client) *db.Service[CoreFinanceCategory] {
 	return db.NewService[CoreFinanceCategory](c, Database, CoreFinanceCategoryTable)
+}
+
+const CoreFinanceReminderTable = "core_finance_reminders"
+
+type CoreFinanceReminder struct {
+	ID        int64     `json:"id"`
+	UserID    int64     `json:"user_id"`
+	Merchant  string    `json:"merchant"`
+	CreatedAt time.Time `json:"created_at"`
+}
+
+var CoreFinanceReminderFields = struct {
+	ID        string
+	UserID    string
+	Merchant  string
+	CreatedAt string
+}{
+	ID:        "id",
+	UserID:    "user_id",
+	Merchant:  "merchant",
+	CreatedAt: "created_at",
+}
+
+func CoreFinanceReminderService(c *db.Client) *db.Service[CoreFinanceReminder] {
+	return db.NewService[CoreFinanceReminder](c, Database, CoreFinanceReminderTable)
 }
 
 const CoreFinanceRuleTable = "core_finance_rules"
@@ -377,6 +510,8 @@ type CoreHomeAlert struct {
 	AcknowledgedAt *time.Time `json:"acknowledged_at,omitempty"`
 	DismissedAt    *time.Time `json:"dismissed_at,omitempty"`
 	ExpiresAt      *time.Time `json:"expires_at,omitempty"`
+	SilencedUntil  *time.Time `json:"silenced_until,omitempty"`
+	ResolvedAt     *time.Time `json:"resolved_at,omitempty"`
 }
 
 var CoreHomeAlertFields = struct {
@@ -393,6 +528,8 @@ var CoreHomeAlertFields = struct {
 	AcknowledgedAt string
 	DismissedAt    string
 	ExpiresAt      string
+	SilencedUntil  string
+	ResolvedAt     string
 }{
 	ID:             "id",
 	UserID:         "user_id",
@@ -407,6 +544,8 @@ var CoreHomeAlertFields = struct {
 	AcknowledgedAt: "acknowledged_at",
 	DismissedAt:    "dismissed_at",
 	ExpiresAt:      "expires_at",
+	SilencedUntil:  "silenced_until",
+	ResolvedAt:     "resolved_at",
 }
 
 func CoreHomeAlertService(c *db.Client) *db.Service[CoreHomeAlert] {
@@ -462,6 +601,68 @@ func CoreHomeTileService(c *db.Client) *db.Service[CoreHomeTile] {
 	return db.NewService[CoreHomeTile](c, Database, CoreHomeTileTable)
 }
 
+const CoreNotesStateTable = "core_notes_state"
+
+type CoreNotesState struct {
+	ID           int64      `json:"id"`
+	UserID       int64      `json:"user_id"`
+	NotePath     string     `json:"note_path"`
+	Pinned       bool       `json:"pinned"`
+	LastOpenedAt *time.Time `json:"last_opened_at,omitempty"`
+	UpdatedAt    time.Time  `json:"updated_at"`
+}
+
+var CoreNotesStateFields = struct {
+	ID           string
+	UserID       string
+	NotePath     string
+	Pinned       string
+	LastOpenedAt string
+	UpdatedAt    string
+}{
+	ID:           "id",
+	UserID:       "user_id",
+	NotePath:     "note_path",
+	Pinned:       "pinned",
+	LastOpenedAt: "last_opened_at",
+	UpdatedAt:    "updated_at",
+}
+
+func CoreNotesStateService(c *db.Client) *db.Service[CoreNotesState] {
+	return db.NewService[CoreNotesState](c, Database, CoreNotesStateTable)
+}
+
+const CoreWorkFocusSessionTable = "core_work_focus_sessions"
+
+type CoreWorkFocusSession struct {
+	ID            int64      `json:"id"`
+	UserID        int64      `json:"user_id"`
+	TaskKey       string     `json:"task_key"`
+	StartedAt     time.Time  `json:"started_at"`
+	EndedAt       *time.Time `json:"ended_at,omitempty"`
+	PausedSeconds int32      `json:"paused_seconds"`
+}
+
+var CoreWorkFocusSessionFields = struct {
+	ID            string
+	UserID        string
+	TaskKey       string
+	StartedAt     string
+	EndedAt       string
+	PausedSeconds string
+}{
+	ID:            "id",
+	UserID:        "user_id",
+	TaskKey:       "task_key",
+	StartedAt:     "started_at",
+	EndedAt:       "ended_at",
+	PausedSeconds: "paused_seconds",
+}
+
+func CoreWorkFocusSessionService(c *db.Client) *db.Service[CoreWorkFocusSession] {
+	return db.NewService[CoreWorkFocusSession](c, Database, CoreWorkFocusSessionTable)
+}
+
 const CoreWorkItemTable = "core_work_items"
 
 type CoreWorkItem struct {
@@ -512,6 +713,37 @@ var CoreWorkItemFields = struct {
 
 func CoreWorkItemService(c *db.Client) *db.Service[CoreWorkItem] {
 	return db.NewService[CoreWorkItem](c, Database, CoreWorkItemTable)
+}
+
+const CoreWorkLogTable = "core_work_log"
+
+type CoreWorkLog struct {
+	ID       int64     `json:"id"`
+	UserID   int64     `json:"user_id"`
+	Kind     string    `json:"kind"`
+	Title    string    `json:"title"`
+	Minutes  int32     `json:"minutes"`
+	LoggedAt time.Time `json:"logged_at"`
+}
+
+var CoreWorkLogFields = struct {
+	ID       string
+	UserID   string
+	Kind     string
+	Title    string
+	Minutes  string
+	LoggedAt string
+}{
+	ID:       "id",
+	UserID:   "user_id",
+	Kind:     "kind",
+	Title:    "title",
+	Minutes:  "minutes",
+	LoggedAt: "logged_at",
+}
+
+func CoreWorkLogService(c *db.Client) *db.Service[CoreWorkLog] {
+	return db.NewService[CoreWorkLog](c, Database, CoreWorkLogTable)
 }
 
 const EntDiscoveryCacheTable = "ent_discovery_cache"
