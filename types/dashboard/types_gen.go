@@ -269,40 +269,55 @@ func CoreCalendarPluginService(c *db.Client) *db.Service[CoreCalendarPlugin] {
 const CoreCalendarSourceTable = "core_calendar_sources"
 
 type CoreCalendarSource struct {
-	ID         string     `json:"id"`
-	Name       string     `json:"name"`
-	Kind       string     `json:"kind"`
-	Owner      string     `json:"owner"`
-	Color      string     `json:"color"`
-	Etag       string     `json:"etag"`
-	LastSyncAt *time.Time `json:"last_sync_at,omitempty"`
-	LastError  string     `json:"last_error"`
-	EventCount int32      `json:"event_count"`
-	UpdatedAt  time.Time  `json:"updated_at"`
+	ID           string     `json:"id"`
+	Name         string     `json:"name"`
+	Kind         string     `json:"kind"`
+	Owner        string     `json:"owner"`
+	Color        string     `json:"color"`
+	Etag         string     `json:"etag"`
+	LastSyncAt   *time.Time `json:"last_sync_at,omitempty"`
+	LastError    string     `json:"last_error"`
+	EventCount   int32      `json:"event_count"`
+	UpdatedAt    time.Time  `json:"updated_at"`
+	UserID       *int64     `json:"user_id,omitempty"`
+	URL          string     `json:"url"`
+	Enabled      bool       `json:"enabled"`
+	LastModified string     `json:"last_modified"`
+	CreatedAt    time.Time  `json:"created_at"`
 }
 
 var CoreCalendarSourceFields = struct {
-	ID         string
-	Name       string
-	Kind       string
-	Owner      string
-	Color      string
-	Etag       string
-	LastSyncAt string
-	LastError  string
-	EventCount string
-	UpdatedAt  string
+	ID           string
+	Name         string
+	Kind         string
+	Owner        string
+	Color        string
+	Etag         string
+	LastSyncAt   string
+	LastError    string
+	EventCount   string
+	UpdatedAt    string
+	UserID       string
+	URL          string
+	Enabled      string
+	LastModified string
+	CreatedAt    string
 }{
-	ID:         "id",
-	Name:       "name",
-	Kind:       "kind",
-	Owner:      "owner",
-	Color:      "color",
-	Etag:       "etag",
-	LastSyncAt: "last_sync_at",
-	LastError:  "last_error",
-	EventCount: "event_count",
-	UpdatedAt:  "updated_at",
+	ID:           "id",
+	Name:         "name",
+	Kind:         "kind",
+	Owner:        "owner",
+	Color:        "color",
+	Etag:         "etag",
+	LastSyncAt:   "last_sync_at",
+	LastError:    "last_error",
+	EventCount:   "event_count",
+	UpdatedAt:    "updated_at",
+	UserID:       "user_id",
+	URL:          "url",
+	Enabled:      "enabled",
+	LastModified: "last_modified",
+	CreatedAt:    "created_at",
 }
 
 func CoreCalendarSourceService(c *db.Client) *db.Service[CoreCalendarSource] {

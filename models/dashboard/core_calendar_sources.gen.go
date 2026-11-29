@@ -12,16 +12,21 @@ const TableNameCoreCalendarSource = "core_calendar_sources"
 
 // CoreCalendarSource mapped from table <core_calendar_sources>
 type CoreCalendarSource struct {
-	ID         string     `gorm:"column:id;type:text;primaryKey" json:"id"`
-	Name       string     `gorm:"column:name;type:text;not null" json:"name"`
-	Kind       string     `gorm:"column:kind;type:text;not null" json:"kind"`
-	Owner      string     `gorm:"column:owner;type:text;not null" json:"owner"`
-	Color      string     `gorm:"column:color;type:text;not null" json:"color"`
-	Etag       string     `gorm:"column:etag;type:text;not null" json:"etag"`
-	LastSyncAt *time.Time `gorm:"column:last_sync_at;type:timestamp with time zone" json:"last_sync_at"`
-	LastError  string     `gorm:"column:last_error;type:text;not null" json:"last_error"`
-	EventCount int32      `gorm:"column:event_count;type:integer;not null" json:"event_count"`
-	UpdatedAt  time.Time  `gorm:"column:updated_at;type:timestamp with time zone;not null;default:now()" json:"updated_at"`
+	ID           string     `gorm:"column:id;type:text;primaryKey" json:"id"`
+	Name         string     `gorm:"column:name;type:text;not null" json:"name"`
+	Kind         string     `gorm:"column:kind;type:text;not null" json:"kind"`
+	Owner        string     `gorm:"column:owner;type:text;not null" json:"owner"`
+	Color        string     `gorm:"column:color;type:text;not null" json:"color"`
+	Etag         string     `gorm:"column:etag;type:text;not null" json:"etag"`
+	LastSyncAt   *time.Time `gorm:"column:last_sync_at;type:timestamp with time zone" json:"last_sync_at"`
+	LastError    string     `gorm:"column:last_error;type:text;not null" json:"last_error"`
+	EventCount   int32      `gorm:"column:event_count;type:integer;not null" json:"event_count"`
+	UpdatedAt    time.Time  `gorm:"column:updated_at;type:timestamp with time zone;not null;default:now()" json:"updated_at"`
+	UserID       *int64     `gorm:"column:user_id;type:bigint;index:core_calendar_sources_user,priority:1" json:"user_id"`
+	URL          string     `gorm:"column:url;type:text;not null" json:"url"`
+	Enabled      bool       `gorm:"column:enabled;type:boolean;not null;default:true" json:"enabled"`
+	LastModified string     `gorm:"column:last_modified;type:text;not null" json:"last_modified"`
+	CreatedAt    time.Time  `gorm:"column:created_at;type:timestamp with time zone;not null;default:now()" json:"created_at"`
 }
 
 // TableName CoreCalendarSource's table name
